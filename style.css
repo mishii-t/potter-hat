@@ -1,0 +1,550 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d4af37;
+    --gold-dark: #b8941f;
+    --gold-light: #f4d03f;
+    --dark-bg: #0a0a0f;
+    --dark-secondary: #1a1a24;
+    --dark-tertiary: #2a2a3a;
+    --text-light: #e8e8e8;
+    --text-dim: #a8a8b8;
+
+    --gryffindor: #740001;
+    --gryffindor-gold: #d3a625;
+    --hufflepuff: #ffdb00;
+    --hufflepuff-black: #1a1a1a;
+    --ravenclaw: #0e1a40;
+    --ravenclaw-bronze: #946b2d;
+    --slytherin: #1a472a;
+    --slytherin-silver: #aaaaaa;
+}
+
+body {
+    font-family: 'EB Garamond', serif;
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1a24 50%, #0f0f1a 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5),
+                 0 0 40px rgba(212, 175, 55, 0.3);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-dim);
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+
+.sorting-form-container {
+    background: rgba(26, 26, 36, 0.8);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(212, 175, 55, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.hat-speech {
+    min-height: 60px;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.sorting-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+}
+
+input,
+textarea {
+    background: rgba(10, 10, 15, 0.6);
+    border: 1px solid var(--gold-dark);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-bg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.result-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.house-card {
+    width: 100%;
+    padding: 2rem;
+    background: rgba(26, 26, 36, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    animation: revealCard 1s ease;
+    display: block !important;
+}
+
+.house-card.hidden {
+    display: none !important;
+}
+
+@keyframes revealCard {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotateY(-20deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.ornamental-border {
+    position: relative;
+    padding: 2rem;
+    border: 3px solid var(--gold);
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+
+.ornamental-border::before,
+.ornamental-border::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--gold);
+}
+
+.ornamental-border::before {
+    top: -3px;
+    left: -3px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.ornamental-border::after {
+    bottom: -3px;
+    right: -3px;
+    border-left: none;
+    border-top: none;
+}
+
+.house-card.gryffindor .ornamental-border {
+    border-color: var(--gryffindor-gold);
+}
+
+.house-card.gryffindor .ornamental-border::before,
+.house-card.gryffindor .ornamental-border::after {
+    border-color: var(--gryffindor-gold);
+}
+
+.house-card.hufflepuff .ornamental-border {
+    border-color: var(--hufflepuff);
+}
+
+.house-card.hufflepuff .ornamental-border::before,
+.house-card.hufflepuff .ornamental-border::after {
+    border-color: var(--hufflepuff);
+}
+
+.house-card.ravenclaw .ornamental-border {
+    border-color: var(--ravenclaw-bronze);
+}
+
+.house-card.ravenclaw .ornamental-border::before,
+.house-card.ravenclaw .ornamental-border::after {
+    border-color: var(--ravenclaw-bronze);
+}
+
+.house-card.slytherin .ornamental-border {
+    border-color: var(--slytherin-silver);
+}
+
+.house-card.slytherin .ornamental-border::before,
+.house-card.slytherin .ornamental-border::after {
+    border-color: var(--slytherin-silver);
+}
+
+.house-emblem {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    border: 3px solid;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.house-card.gryffindor .house-emblem {
+    background: linear-gradient(135deg, var(--gryffindor), #9c1a1c);
+    border-color: var(--gryffindor-gold);
+}
+
+.house-card.hufflepuff .house-emblem {
+    background: linear-gradient(135deg, var(--hufflepuff), #f4c430);
+    border-color: var(--hufflepuff-black);
+}
+
+.house-card.ravenclaw .house-emblem {
+    background: linear-gradient(135deg, var(--ravenclaw), #1a2f5a);
+    border-color: var(--ravenclaw-bronze);
+}
+
+.house-card.slytherin .house-emblem {
+    background: linear-gradient(135deg, var(--slytherin), #2a5a3a);
+    border-color: var(--slytherin-silver);
+}
+
+.house-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.house-card.gryffindor .house-name {
+    color: var(--gryffindor-gold);
+    text-shadow: 0 0 20px rgba(211, 166, 37, 0.5);
+}
+
+.house-card.hufflepuff .house-name {
+    color: var(--hufflepuff);
+    text-shadow: 0 0 20px rgba(255, 219, 0, 0.5);
+}
+
+.house-card.ravenclaw .house-name {
+    color: var(--ravenclaw-bronze);
+    text-shadow: 0 0 20px rgba(148, 107, 45, 0.5);
+}
+
+.house-card.slytherin .house-name {
+    color: var(--slytherin-silver);
+    text-shadow: 0 0 20px rgba(170, 170, 170, 0.5);
+}
+
+.house-motto {
+    text-align: center;
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+
+.student-info {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.student-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+}
+
+.reset-btn {
+    background: rgba(26, 26, 36, 0.8);
+    border: 2px solid var(--gold-dark);
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.05em;
+}
+
+.reset-btn:hover {
+    border-color: var(--gold);
+    background: rgba(26, 26, 36, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.animated-hat {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.animated-hat.hidden {
+    display: none;
+}
+
+.hat-animation {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hat-svg {
+    width: 350px;
+    height: 420px;
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+}
+
+.hat-speech-animation {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-style: italic;
+    text-align: center;
+    min-height: 40px;
+    width: 100%;
+    padding: 0 20px;
+}
+
+.hat-body {
+    fill: var(--gold);
+    stroke: var(--gold-dark);
+    stroke-width: 2;
+    animation: hatBounce 1.5s ease-in-out infinite, hatRotate 3s ease-in-out infinite;
+}
+
+.hat-brim {
+    fill: var(--gold-dark);
+    stroke: var(--gold);
+    stroke-width: 2;
+}
+
+.hat-eye {
+    fill: var(--dark-bg);
+    animation: eyeBlink 2s ease-in-out infinite;
+}
+
+.hat-eye-right {
+    animation-delay: 0.1s;
+}
+
+.hat-mouth {
+    stroke: var(--dark-bg);
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    animation: mouthSpeak 0.8s ease-in-out infinite;
+}
+
+@keyframes hatBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes hatRotate {
+    0% {
+        transform: rotateZ(-5deg);
+    }
+    50% {
+        transform: rotateZ(5deg);
+    }
+    100% {
+        transform: rotateZ(-5deg);
+    }
+}
+
+@keyframes eyeBlink {
+    0%, 10%, 90%, 100% {
+        cy: 70;
+    }
+    5%, 15%, 85%, 95% {
+        cy: 75;
+    }
+}
+
+@keyframes mouthSpeak {
+    0%, 100% {
+        d: path("M 45 78 Q 50 80 55 78");
+    }
+    25% {
+        d: path("M 44 76 Q 50 82 56 76");
+    }
+    50% {
+        d: path("M 45 78 Q 50 81 55 78");
+    }
+    75% {
+        d: path("M 46 77 Q 50 83 54 77");
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .sorting-form-container {
+        padding: 1.5rem;
+    }
+
+    .house-card {
+        padding: 1rem;
+    }
+
+    .ornamental-border {
+        padding: 1.5rem;
+    }
+
+    .house-name {
+        font-size: 2rem;
+    }
+
+    .note-section {
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .note {
+        max-width: 200px;
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sorting Hat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="animated-hat hidden" id="animatedHat">
+        <div class="hat-animation">
+            <svg viewBox="0 0 100 120" class="hat-svg">
+                <path class="hat-body" d="M 20 60 Q 50 20 80 60 L 75 80 Q 50 70 25 80 Z"/>
+                <path class="hat-brim" d="M 15 85 L 25 80 L 75 80 L 85 85 Q 50 95 15 85"/>
+                <circle class="hat-eye hat-eye-left" cx="40" cy="70" r="4"/>
+                <circle class="hat-eye hat-eye-right" cx="60" cy="70" r="4"/>
+                <path class="hat-mouth" d="M 45 78 Q 50 80 55 78"/>
+            </svg>
+        </div>
+        <div class="hat-speech-animation" id="hatSpeechAnimation"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">The Sorting Hat</h1>
+            <p class="subtitle">Discover your true house</p>
+        </header>
+
+        <div class="sorting-form-container" id="sortingForm">
+            <div class="hat-speech" id="hatSpeech"></div>
+
+            <form class="sorting-form" id="form">
+                <div class="form-group">
+                    <label for="studentName">Your Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        name="studentName"
+                        required
+                        placeholder="Enter your name"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="studentDescription">Describe Yourself</label>
+                    <textarea
+                        id="studentDescription"
+                        name="studentDescription"
+                        required
+                        placeholder="Tell me about your qualities, values, and aspirations..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Place the Hat</button>
+            </form>
+        </div>
+
+        <div class="result-container hidden" id="resultContainer">
+            <div class="house-card" id="houseCard">
+                <div class="ornamental-border">
+                    <div class="house-emblem" id="houseEmblem"></div>
+                    <h2 class="house-name" id="houseName"></h2>
+                    <p class="house-motto" id="houseMotto"></p>
+                    <div class="student-info">
+                        <p class="student-name" id="resultStudentName"></p>
+                    </div>
+                </div>
+            </div>
+            <button class="reset-btn" id="resetBtn">Sort Another Student</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
